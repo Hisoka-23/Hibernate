@@ -1,0 +1,61 @@
+package com.prakash.dao.impl;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+
+import com.prakash.dao.ProductDAO;
+import com.prakash.entity.ProductEntity;
+import com.prakash.util.HibernateUtils;
+
+public class ProductDAOImpl implements ProductDAO {
+
+	@Override
+	public Integer saveProduct(ProductEntity entity) {
+		
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		Transaction t = session.beginTransaction();
+		
+		Integer id = (Integer) session.save(entity);
+		
+		t.commit();
+		
+		session.close();
+		
+		return id;
+	}
+
+	@Override
+	public ProductEntity fetchProduct(Integer id) {
+
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		//load()/get() method can be used to fetch an entity from Database.
+		
+		ProductEntity productEntity = session.get(ProductEntity.class, id);
+		
+		session.close();
+		
+		return productEntity;
+	}
+
+	@Override
+	public String updateProductPriceAndStockById(Integer id, Double unit, Integer unitsInStock) {
+		
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		ProductEntity productEntity = session.get(ProductEntity.class, id);
+		
+		Transaction t = session.beginTransaction();
+		
+		return null;
+	}
+
+}

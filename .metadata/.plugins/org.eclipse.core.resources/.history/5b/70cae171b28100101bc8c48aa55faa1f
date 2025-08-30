@@ -1,0 +1,5 @@
+package com.prakash.app.dao.impl;
+
+public class EmpDAOImpl {
+
+}

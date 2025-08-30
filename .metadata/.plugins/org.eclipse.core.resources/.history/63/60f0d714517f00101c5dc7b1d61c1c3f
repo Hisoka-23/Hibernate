@@ -1,0 +1,139 @@
+package com.prakash.dao.impl;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+
+import com.prakash.dao.ProductDAO;
+import com.prakash.entity.ProductEntity;
+import com.prakash.util.HibernateUtils;
+
+public class ProductDAOImpl implements ProductDAO {
+
+	@Override
+	public Integer saveProduct(ProductEntity entity) {
+		
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		Transaction t = session.beginTransaction();
+		
+		Integer id = (Integer) session.save(entity);
+		
+		t.commit();
+		
+		session.close();
+		
+		return id;
+	}
+
+	@Override
+	public ProductEntity fetchProduct(Integer id) {
+
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		//load()/get() method can be used to fetch an entity from Database.
+		
+		ProductEntity productEntity = session.get(ProductEntity.class, id);
+		
+		session.close();
+		
+		return productEntity;
+	}
+
+	@Override
+	public String updateProductPriceAndStockById(Integer id, Double unitPrice, Integer unitsInStock) {
+		
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		String message = "";
+		
+		//Here object is loaded from db
+		ProductEntity productEntity = session.get(ProductEntity.class, id);
+		
+		if(productEntity != null) {
+			Transaction t = session.beginTransaction();
+			//here we are update
+			productEntity.setUnitPrice(unitPrice);
+			productEntity.setUnitsInStock(unitsInStock);
+			t.commit();
+			message = "Product is updated with id : "+id;
+		} else {
+			message = "Product with id : "+ id +"Doesn't Exst!!";
+		}
+		
+		session.close();
+		
+		return message;
+	}
+
+	@Override
+	public String deleteProductById(Integer id) {
+
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session = sessionFactory.openSession();
+		
+		String message = "";
+		
+		//here object is Loaded from db
+		ProductEntity productEntity = session.get(ProductEntity.class, id);
+		if(productEntity != null) {
+			Transaction t = session.beginTransaction();
+			session.delete(productEntity);
+			t.commit();
+			message = "Product with id is delete";
+		} else {
+			message = "Product with id: "+id+" Doesn't exit!!";
+		}
+		
+		session.close();
+		
+		return message;
+	}
+
+	@Override
+	public void firstLevelCacheTest() {
+
+		SessionFactory sessionFactory = HibernateUtils.createSessionFactory();
+		
+		Session session1 = sessionFactory.openSession();
+		
+		//Here object is Loaded from db
+		ProductEntity productEntity1 = session1.get(ProductEntity.class, 1);
+		
+		//Evicing an object from cache
+		session1.evict(productEntity1);
+		
+		//Here object is loaded from cache
+		ProductEntity productEntity2 = session1.get(ProductEntity.class, 1);
+		
+		Session session2 = sessionFactory.openSession();
+		
+		//Here object is Loaded from db
+		ProductEntity productEntity3 = session2.get(ProductEntity.class, 1);
+		
+		session1.close();
+		sessionFactory.close();
+		
+	}
+	
+	@Override
+	public void checkEntityStates() {
+		//HERE We are creating a new Entity
+		//Now The entity will be in Transient state
+		 ProductEntity entity = new ProductEntity(); 
+		 entity.setProductName("Learn Gateway"); 
+		 entity.setSku("BOOK-ISBN66775");
+		 entity.setDescription("Learn Gateway"); 
+		 entity.setAvailable(Boolean.TRUE);
+		 entity.setUnitPrice(499.0); 
+		 entity.setUnitsInStock(3);
+	}
+
+}

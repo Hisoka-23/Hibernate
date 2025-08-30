@@ -1,0 +1,5 @@
+com\prakash\util\HibernateUtils.class
+com\prakash\dao\ProductDAO.class
+com\prakash\entity\ProductEntity.class
+com\prakash\dao\impl\ProductDAOImpl.class
+com\prakash\test\Main.class

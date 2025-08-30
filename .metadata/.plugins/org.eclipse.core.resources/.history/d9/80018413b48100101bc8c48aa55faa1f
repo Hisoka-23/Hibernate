@@ -1,0 +1,29 @@
+package com.prakash.app.dao.impl;
+
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.Persistence;
+
+import com.prakash.app.dao.EmpDAO;
+import com.prakash.app.entity.EmployeeEntity;
+
+public class EmpDAOImpl implements EmpDAO {
+	
+	EntityManagerFactory emf;
+	
+	public EmpDAOImpl() {
+		emf = Persistence.createEntityManagerFactory("test");
+	}
+
+	@Override
+	public EmployeeEntity saveEmp(EmployeeEntity entity) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public EmployeeEntity findEmp(Integer empno) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}
